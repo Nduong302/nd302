@@ -1,0 +1,407 @@
+/* ============================================================
+   Trailhead Log — shared stylesheet
+   Design tokens
+   ============================================================ */
+:root {
+  --forest: #24402f;   /* deep forest green — primary dark */
+  --forest-2: #1b3123;
+  --moss: #5c7a5a;      /* moss green — secondary */
+  --tan: #d8c7a1;       /* trail tan — warm surface */
+  --clay: #b5652d;      /* clay / trail-blaze orange — accent */
+  --cream: #f6f1e4;     /* page background */
+  --ink: #262220;       /* body text */
+  --paper: #fffdf8;     /* card background */
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--forest);
+  margin-top: 0;
+}
+
+a {
+  color: var(--clay);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================================
+   Skip to main content link
+   Requirement 3: position + :focus pseudo-class.
+   Hidden off-screen until it receives keyboard focus.
+   ============================================================ */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 0;
+  background: var(--clay);
+  color: var(--cream);
+  padding: 0.85em 1.4em;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius-sm) 0;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid var(--forest);
+  outline-offset: -3px;
+}
+
+/* ============================================================
+   Site header / trail-marker navigation
+   Requirement 4 (3+ CSS properties) + Requirement 7 (flex on a
+   parent element).
+   ============================================================ */
+.site-header {
+  background: var(--forest);
+  color: var(--cream);
+  border-bottom: 6px dashed var(--tan);
+}
+
+.site-header .brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 0.75rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--cream);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.brand span {
+  color: var(--tan);
+}
+
+.tagline {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--tan);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.main-nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem 1rem;
+}
+
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.main-nav a {
+  color: var(--cream);
+  text-decoration: none;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.25s ease, color 0.25s ease, padding-left 0.25s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+  color: var(--clay);
+  border-bottom-color: var(--clay);
+  padding-left: 0.35rem;
+}
+
+.main-nav a[aria-current="page"] {
+  color: var(--tan);
+  border-bottom-color: var(--tan);
+}
+
+/* ============================================================
+   Layout helpers
+   ============================================================ */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.trail-divider {
+  border: none;
+  border-top: 3px dashed var(--moss);
+  margin: 3rem 0;
+}
+
+section h2 {
+  font-size: 1.75rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--clay);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+/* ============================================================
+   Hero (index page)
+   ============================================================ */
+.hero {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-text {
+  flex: 1 1 340px;
+}
+
+.hero-text h1 {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.hero-image-wrap {
+  flex: 1 1 340px;
+}
+
+.stat-row {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+}
+
+.stat {
+  background: var(--paper);
+  border: 1px solid var(--tan);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1rem;
+}
+
+.stat strong {
+  display: block;
+  color: var(--forest);
+  font-size: 1.1rem;
+}
+
+.stat span {
+  font-size: 0.7rem;
+  color: var(--moss);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ============================================================
+   Image box-model styling
+   Requirement 5: border, padding, border-radius on ALL images.
+   ============================================================ */
+img {
+  border: 1px solid var(--tan);
+  padding: 6px;
+  background: var(--paper);
+  border-radius: var(--radius-md);
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--moss);
+  margin-top: 0.5rem;
+}
+
+/* ============================================================
+   Requirement 8: hover pseudo-class that does something fun.
+   Photos lift, scale slightly and their border switches to the
+   clay/trail-blaze color.
+   ============================================================ */
+.photo-card img {
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.photo-card:hover img,
+.photo-card:focus-within img {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 14px 24px rgba(36, 64, 47, 0.28);
+  border-color: var(--clay);
+}
+
+/* ============================================================
+   Gallery grid (gallery page)
+   Requirement 6: grid on a parent element, 2+ columns.
+   Requirement 9: nth-child selector — alternating photos get a
+   different border-radius so the trail feels hand-stamped
+   rather than uniform.
+   ============================================================ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.gallery-grid .photo-card:nth-child(odd) img {
+  border-radius: var(--radius-lg) var(--radius-sm) var(--radius-lg) var(--radius-sm);
+}
+
+.gallery-grid .photo-card:nth-child(even) img {
+  border-radius: var(--radius-sm) var(--radius-lg) var(--radius-sm) var(--radius-lg);
+}
+
+.gallery-grid .photo-card:nth-child(3n) {
+  transform: translateY(10px);
+}
+
+@media (max-width: 720px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 460px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    flex-direction: column;
+  }
+}
+
+/* ============================================================
+   Cards grid (used on about page for contact / trail-crew info)
+   ============================================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--tan);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+}
+
+/* ============================================================
+   Contact form (about page)
+   ============================================================ */
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 480px;
+  margin-top: 1.5rem;
+}
+
+.contact-form label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--forest);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--tan);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.contact-form button {
+  justify-self: start;
+  background: var(--clay);
+  color: var(--cream);
+  border: none;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.contact-form button:hover,
+.contact-form button:focus {
+  background: var(--forest);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer {
+  background: var(--forest-2);
+  color: var(--tan);
+  text-align: center;
+  padding: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+/* Visible keyboard focus everywhere, not just the skip link */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--clay);
+  outline-offset: 2px;
+}
